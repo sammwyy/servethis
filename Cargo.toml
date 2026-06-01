@@ -1,0 +1,50 @@
+[package]
+name = "servethis"
+version = "0.1.0"
+edition = "2021"
+description = "A small, self-contained HTTP file server with a Drive-like web UI."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/sammwyy/servethis"
+keywords = ["http", "file-server", "static", "cli", "upload"]
+categories = ["command-line-utilities", "web-programming::http-server"]
+
+[[bin]]
+name = "servethis"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "fs",
+    "io-util",
+    "net",
+    "signal",
+] }
+axum = { version = "0.7", features = ["multipart"] }
+tower = "0.4"
+tokio-util = { version = "0.7", features = ["io"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+dirs = "5"
+mime_guess = "2"
+image = { version = "0.25", default-features = false, features = [
+    "jpeg",
+    "png",
+    "gif",
+    "bmp",
+    "webp",
+    "tiff",
+] }
+sha2 = "0.10"
+percent-encoding = "2"
+urlencoding = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

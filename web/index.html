@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>servethis</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn only-mobile" aria-label="Toggle sidebar"></button>
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">servethis</span>
+      </div>
+    </div>
+
+    <div class="topbar-search">
+      <span class="search-icon"></span>
+      <input id="search" type="text" placeholder="Search files" autocomplete="off" />
+      <button id="search-clear" class="search-clear hidden" aria-label="Clear search"></button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="view-toggle" class="icon-btn" aria-label="Switch view"></button>
+      <button id="theme-toggle" class="icon-btn" aria-label="Switch theme"></button>
+      <button id="upload-btn" class="text-btn hidden">Upload</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar hidden">
+      <div class="sidebar-title">Folders</div>
+      <div id="tree" class="tree"></div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="content-head">
+        <nav id="breadcrumb" class="breadcrumb"></nav>
+        <div id="status" class="status"></div>
+      </div>
+      <div id="files" class="files grid"></div>
+      <div id="empty" class="empty hidden"></div>
+    </main>
+  </div>
+
+  <div id="drop-hint" class="drop-hint hidden">Drop files to upload</div>
+
+  <!-- File preview modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modal-title" class="modal-title"></span>
+        <div class="modal-actions">
+          <a id="modal-download" class="text-btn" download>Download</a>
+          <button id="modal-close" class="icon-btn" aria-label="Close"></button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Generic small dialog (rename, create, delete, move, properties) -->
+  <div id="dialog" class="modal hidden" role="dialog">
+    <div class="modal-backdrop" id="dialog-backdrop"></div>
+    <div class="dialog-card">
+      <div class="modal-head">
+        <span id="dialog-title" class="modal-title"></span>
+        <button id="dialog-close" class="icon-btn" aria-label="Close"></button>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+    </div>
+  </div>
+
+  <!-- Login overlay -->
+  <div id="login" class="login hidden">
+    <div class="login-card">
+      <div class="login-title">This server is protected</div>
+      <p class="login-text">Enter the password to continue.</p>
+      <input id="login-password" type="password" placeholder="Password" />
+      <div id="login-error" class="login-error hidden">Invalid password</div>
+      <button id="login-submit" class="primary-btn">Unlock</button>
+    </div>
+  </div>
+
+  <input id="file-input" type="file" multiple hidden />
+
+  <!-- Context menu -->
+  <div id="ctx-menu" class="ctx-menu hidden" role="menu">
+    <!-- Items shown when right-clicking a file or folder -->
+    <div id="ctx-for-entry">
+      <button class="ctx-item" id="ctx-open">Open</button>
+      <button class="ctx-item" id="ctx-open-tab">Open in new tab</button>
+      <div class="ctx-sep"></div>
+      <button class="ctx-item ctx-write" id="ctx-rename">Rename</button>
+      <button class="ctx-item ctx-write ctx-danger" id="ctx-delete">Delete</button>
+      <div class="ctx-sep ctx-write"></div>
+      <button class="ctx-item ctx-write" id="ctx-copy-entry">Copy</button>
+      <button class="ctx-item ctx-write" id="ctx-cut-entry">Cut</button>
+      <button class="ctx-item ctx-write" id="ctx-paste-entry">Paste</button>
+      <div class="ctx-sep ctx-write"></div>
+      <button class="ctx-item ctx-write" id="ctx-move">Move to…</button>
+      <div class="ctx-sep"></div>
+      <button class="ctx-item" id="ctx-props">Properties</button>
+    </div>
+    <!-- Items shown when right-clicking empty space -->
+    <div id="ctx-for-blank" class="hidden">
+      <button class="ctx-item ctx-write" id="ctx-mkdir">New folder</button>
+      <button class="ctx-item ctx-write" id="ctx-touch">New file</button>
+      <div class="ctx-sep ctx-write"></div>
+      <button class="ctx-item ctx-write" id="ctx-paste-blank">Paste here</button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
